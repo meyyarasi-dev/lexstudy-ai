@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('app.js','utf8');const ctx={URL};
+vm.createContext(ctx);vm.runInContext(source.slice(source.indexOf('const sourcePdfCopies='),source.indexOf('function chatAnchor'))+'\nglobalThis.parts=sourceLinkParts;',ctx);
+const url='https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf';
+const parts=ctx.parts('References:\n[S1] Constitution of India · PDF page 50 — '+url+'\nMore information: https://indiacode.gov.in/home.');
+assert.equal(parts[1].href,url+'#page=50');assert.equal(parts[1].copy,null);
+assert.equal(parts[3].href,'https://indiacode.gov.in/home');assert.equal(parts[4].text,'.');
+assert.equal(ctx.parts('javascript:alert(1)')[0].href,undefined);
+assert.equal(ctx.parts('https://someone:secret@example.com/')[0].href,undefined);
+assert.ok(!fs.existsSync('library/pdf/constitution.pdf'));
+console.log('PASS: previous reference URLs, PDF page navigation, no bundled PDF, unsafe schemes and credentials');

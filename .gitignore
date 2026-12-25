@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.openai/
+*.pdf
+*.zip
+*.tar.gz
+dist/library/*
+!course-index.json
+dist/*.png
+*.log
+.DS_Store

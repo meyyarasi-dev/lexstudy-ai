@@ -1,0 +1,8 @@
+// Keep the hosting platform's private authentication boundary intact:
+// no cached HTML, PDFs, login pages, or private data; network-only requests.
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  event.respondWith(fetch(event.request));
+});
